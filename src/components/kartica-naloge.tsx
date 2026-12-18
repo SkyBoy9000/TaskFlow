@@ -1,49 +1,35 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { barve, minVisina, pisava, polmeri, razmiki } from '@/theme';
+import { barve, pisava, polmeri, razmiki } from '@/theme';
 
 type KarticaNalogeProps = {
   ime: string;
   cas: string;
-  kategorija: string;
   opravljeno: boolean;
-  onOdpri: () => void;
   onPrepni: () => void;
+  onOdstrani: () => void;
 };
 
 export function KarticaNaloge({
   ime,
   cas,
-  kategorija,
   opravljeno,
-  onOdpri,
   onPrepni,
+  onOdstrani,
 }: KarticaNalogeProps) {
   return (
     <View style={[styles.kartica, opravljeno && styles.karticaOpravljena]}>
-      <Pressable
-        onPress={onPrepni}
-        hitSlop={4}
-        accessibilityRole="checkbox"
-        accessibilityLabel={`Opravljeno: ${ime}`}
-        accessibilityState={{ checked: opravljeno }}
-        style={styles.kljukicaOkvir}>
+      <Pressable style={styles.vsebina} onPress={onPrepni}>
         <View style={[styles.kljukica, opravljeno && styles.kljukicaAktivna]}>
           {opravljeno && <Text style={styles.kljukicaZnak}>✓</Text>}
         </View>
+        <View style={styles.besedila}>
+          <Text style={[styles.ime, opravljeno && styles.imePrecrtano]}>{ime}</Text>
+          <Text style={styles.cas}>{cas}</Text>
+        </View>
       </Pressable>
-
-      <Pressable
-        onPress={onOdpri}
-        accessibilityRole="button"
-        accessibilityLabel={`Odpri podrobnosti: ${ime}, ob ${cas}`}
-        style={styles.vsebina}>
-        <Text style={[styles.ime, opravljeno && styles.imePrecrtano]} numberOfLines={2}>
-          {ime}
-        </Text>
-        <Text style={styles.podrobnosti}>
-          {cas} · {kategorija}
-        </Text>
+      <Pressable onPress={onOdstrani} hitSlop={8}>
+        <Text style={styles.odstrani}>Odstrani</Text>
       </Pressable>
     </View>
   );
@@ -53,27 +39,27 @@ const styles = StyleSheet.create({
   kartica: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     backgroundColor: barve.povrsina,
     borderWidth: 1,
     borderColor: barve.obroba,
     borderRadius: polmeri.m,
+    padding: razmiki.m,
     marginBottom: razmiki.s,
-    minHeight: minVisina + razmiki.m,
   },
   karticaOpravljena: {
     backgroundColor: barve.primarnaSvetla,
   },
-  kljukicaOkvir: {
-    width: minVisina,
-    minHeight: minVisina + razmiki.m,
+  vsebina: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingLeft: razmiki.s,
+    flex: 1,
+    gap: razmiki.m,
   },
   kljukica: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
     borderWidth: 2,
     borderColor: barve.primarna,
     alignItems: 'center',
@@ -84,27 +70,29 @@ const styles = StyleSheet.create({
   },
   kljukicaZnak: {
     color: barve.bela,
-    fontSize: pisava.majhno,
+    fontSize: 14,
     fontWeight: '700',
   },
-  vsebina: {
+  besedila: {
     flex: 1,
-    justifyContent: 'center',
-    paddingVertical: razmiki.s + 4,
-    paddingHorizontal: razmiki.m,
   },
   ime: {
     fontSize: pisava.besedilo,
-    fontWeight: '700',
+    fontWeight: '600',
     color: barve.besedilo,
   },
   imePrecrtano: {
     textDecorationLine: 'line-through',
     color: barve.besediloSekundarno,
   },
-  podrobnosti: {
+  cas: {
     fontSize: pisava.majhno,
     color: barve.besediloSekundarno,
     marginTop: razmiki.xs,
+  },
+  odstrani: {
+    fontSize: pisava.majhno,
+    color: barve.opozorilo,
+    fontWeight: '600',
   },
 });
