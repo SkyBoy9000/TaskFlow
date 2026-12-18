@@ -6,13 +6,18 @@ import { useNaloge } from '@/context/naloge-kontekst';
 import { slogi } from '@/theme';
 import { VnosNaloge } from '@/utils/pomozne-funkcije';
 
-export default function DodajZaslon() {
+export default function NovaNalogaZaslon() {
   const router = useRouter();
   const { dodajNalogo } = useNaloge();
 
   const shrani = async (vnos: VnosNaloge) => {
     await dodajNalogo(vnos);
-    router.navigate('/');
+    // Po shranjevanju se vrnemo na začetni zaslon, kjer je nova naloga že na seznamu.
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/');
+    }
   };
 
   return (
@@ -21,7 +26,7 @@ export default function DodajZaslon() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={slogi.stolpec}>
         <Text style={slogi.naslov}>Nova naloga</Text>
-        <ObrazecNaloge oznakaGumba="Shrani nalogo" onShrani={shrani} izprazniPoShranjevanju />
+        <ObrazecNaloge oznakaGumba="Shrani nalogo" onShrani={shrani} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
+import { Gumb } from '@/components/gumb';
 import { IzbirnikKategorije } from '@/components/izbirnik-kategorije';
 import { KarticaNaloge } from '@/components/kartica-naloge';
 import { NapredekVrstica } from '@/components/napredek-vrstica';
@@ -36,7 +37,11 @@ export default function DanesZaslon() {
         <NapredekVrstica naloge={naloge} />
       </View>
 
-      <IzbirnikKategorije izbrana={filter} onIzberi={setFilter} prikaziVse />
+      <Gumb naslov="+ Dodaj nalogo" onPress={() => router.push('/nova-naloga')} />
+
+      <View style={styles.filter}>
+        <IzbirnikKategorije izbrana={filter} onIzberi={setFilter} prikaziVse />
+      </View>
 
       <FlatList
         style={styles.seznam}
@@ -56,7 +61,7 @@ export default function DanesZaslon() {
           naloge.length === 0 ? (
             <PraznoStanje
               naslov="Za danes nimaš nalog."
-              besedilo="Odpri zavihek »Nova naloga« in dodaj prvo."
+              besedilo="Tapni »Dodaj nalogo« in dodaj prvo."
             />
           ) : (
             <PraznoStanje
@@ -80,6 +85,9 @@ const styles = StyleSheet.create({
   napredek: {
     marginTop: razmiki.s,
     marginBottom: razmiki.m,
+  },
+  filter: {
+    marginTop: razmiki.m,
   },
   seznam: {
     marginTop: razmiki.m,

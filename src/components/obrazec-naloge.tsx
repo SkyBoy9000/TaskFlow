@@ -20,8 +20,6 @@ type ObrazecNalogeProps = {
   zacetno?: VnosNaloge;
   oznakaGumba: string;
   onShrani: (vnos: VnosNaloge) => Promise<void>;
-  /** Po uspešnem shranjevanju izprazni polja (pri dodajanju nove naloge). */
-  izprazniPoShranjevanju?: boolean;
 };
 
 const PRAZEN_VNOS: VnosNaloge = { ime: '', opis: '', cas: '', kategorija: 'sola' };
@@ -30,7 +28,6 @@ export function ObrazecNaloge({
   zacetno = PRAZEN_VNOS,
   oznakaGumba,
   onShrani,
-  izprazniPoShranjevanju = false,
 }: ObrazecNalogeProps) {
   const { pokaziObvestilo } = useNaloge();
   const [ime, setIme] = useState(zacetno.ime);
@@ -58,13 +55,6 @@ export function ObrazecNaloge({
     }
 
     await onShrani(ocistiVnos(vnos));
-
-    if (izprazniPoShranjevanju) {
-      setIme('');
-      setOpis('');
-      setCas('');
-      setKategorija('sola');
-    }
   };
 
   return (

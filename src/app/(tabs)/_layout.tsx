@@ -31,10 +31,6 @@ export default function ZavihkiLayout() {
         options={{ title: 'Danes', tabBarIcon: ikonaZavihka('today-outline') }}
       />
       <Tabs.Screen
-        name="dodaj"
-        options={{ title: 'Nova naloga', tabBarIcon: ikonaZavihka('add-circle-outline') }}
-      />
-      <Tabs.Screen
         name="o-aplikaciji"
         options={{ title: 'O aplikaciji', tabBarIcon: ikonaZavihka('information-circle-outline') }}
       />

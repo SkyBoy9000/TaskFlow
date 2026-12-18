@@ -17,7 +17,7 @@ TaskFlow je aplikacija za dijake in študente, ki želijo imeti organiziran dan.
 ## Funkcionalnosti v0.1
 
 1. **Dnevni načrt** – naloge so samodejno razvrščene po uri, s prikazom napredka (opravljeno / vse) in filtrom po kategoriji (Šola, Trening, Osebno, Drugo).
-2. **Dodajanje nalog** – obrazec z imenom, uro, kategorijo in opisom. Vnos se preveri, ob napaki se pod poljem prikaže jasno sporočilo (npr. »Uro vpiši v obliki HH:MM, npr. 08:30.«).
+2. **Dodajanje nalog** – gumb »+ Dodaj nalogo« na zaslonu »Danes« odpre novo stran z obrazcem (ime, ura, kategorija, opis). Vnos se preveri, ob napaki se pod poljem prikaže jasno sporočilo (npr. »Uro vpiši v obliki HH:MM, npr. 08:30.«). Po shranjevanju se vrneš na »Danes«, kjer je nova naloga že na seznamu.
 3. **Označevanje opravljenih nalog** – s tapom na krogec na seznamu ali na zaslonu s podrobnostmi.
 4. **Podrobnosti, urejanje in odstranjevanje** – tap na nalogo odpre podrobnosti, kjer jo lahko urediš ali odstraniš (z vprašanjem za potrditev).
 5. **Lokalno shranjevanje** – naloge se shranijo na napravo (AsyncStorage) in ostanejo tudi po ponovnem zagonu aplikacije.
@@ -26,13 +26,17 @@ TaskFlow je aplikacija za dijake in študente, ki želijo imeti organiziran dan.
 
 ## Zaslonski posnetki
 
-| Dnevni načrt | Preverjanje vnosa | Obvestilo ob shranjevanju |
+| Dnevni načrt | Nova naloga | Preverjanje vnosa |
 | --- | --- | --- |
-| ![Dnevni načrt](docs/slike/01-danes.png) | ![Napaka pri vnosu](docs/slike/02-napaka-vnosa.png) | ![Naloga shranjena](docs/slike/03-shranjeno.png) |
+| ![Dnevni načrt](docs/slike/01-danes.png) | ![Nova naloga](docs/slike/07-nova-naloga.png) | ![Napaka pri vnosu](docs/slike/02-napaka-vnosa.png) |
 
-| Podrobnosti naloge | Prazen seznam | O aplikaciji |
+| Naloga shranjena | Podrobnosti naloge | Prazen seznam |
 | --- | --- | --- |
-| ![Podrobnosti](docs/slike/04-podrobnosti.png) | ![Prazen seznam](docs/slike/05-prazen-seznam.png) | ![O aplikaciji](docs/slike/06-o-aplikaciji.png) |
+| ![Naloga shranjena](docs/slike/03-shranjeno.png) | ![Podrobnosti](docs/slike/04-podrobnosti.png) | ![Prazen seznam](docs/slike/05-prazen-seznam.png) |
+
+| O aplikaciji |
+| --- |
+| ![O aplikaciji](docs/slike/06-o-aplikaciji.png) |
 
 Posnetki so narejeni z izvozom spletne različice aplikacije; na telefonu je videz enak.
 
@@ -44,9 +48,9 @@ src/
     _layout.tsx                korenska navigacija (Stack) + pasica z obvestili
     (tabs)/                    zavihki
       _layout.tsx                  nastavitve zavihkov
-      index.tsx                    Danes – dnevni načrt
-      dodaj.tsx                    Nova naloga
+      index.tsx                    Danes – dnevni načrt z gumbom »+ Dodaj nalogo«
       o-aplikaciji.tsx             O aplikaciji
+    nova-naloga.tsx            nova stran z obrazcem za dodajanje naloge
     nalaga/[id].tsx            podrobnosti in urejanje naloge
   components/              ponovno uporabne komponente
     gumb.tsx, kartica-naloge.tsx, obrazec-naloge.tsx, izbirnik-kategorije.tsx,

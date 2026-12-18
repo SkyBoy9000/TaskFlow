@@ -9,7 +9,7 @@ Testiranca prosi, naj aplikacijo uporablja na telefonu in naglas pove, kaj misli
 ### Naloge za testiranca
 
 1. Poišči nalogo »Predavanja« in jo označi kot opravljeno.
-2. Dodaj novo nalogo »Učenje« ob 16:45 v kategoriji Šola.
+2. Dodaj novo nalogo »Učenje« ob 16:45 v kategoriji Šola (gumb »+ Dodaj nalogo« na zaslonu »Danes«).
 3. Poskusi shraniti nalogo brez imena. Ali razumeš sporočilo?
 4. Odpri podrobnosti naloge in spremeni uro.
 5. Odstrani eno nalogo.

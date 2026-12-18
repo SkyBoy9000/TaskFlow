@@ -34,6 +34,20 @@
 - Testiranje z uporabniki (vsaj 3 osebe), zapis ugotovitev v `docs/testiranje.md`.
 - Izboljšave na podlagi odzivov, oznaka `v0.1` in priprava predstavitve.
 
+## 18. 12. 2026
+
+**Kaj sva naredila:**
+- Dodala gumb »+ Dodaj nalogo« na zaslon »Danes«, ki odpre novo stran z obrazcem (`src/app/nova-naloga.tsx`).
+- Po shranjevanju se uporabnik vrne na »Danes«, kjer je nova naloga že na seznamu.
+- Odstranila zavihek »Nova naloga«, ker ga nadomesti nova stran. Spodaj ostaneta zavihka »Danes« in »O aplikaciji«.
+- Posodobila README.md in zaslonske posnetke.
+
+**Težave:**
+- Brez posebnih težav.
+
+**Načrt za naslednjič:**
+- Testiranje z uporabniki in izboljšave na podlagi odzivov.
+
 ## Predloga za naslednje dni
 
 ### datum
